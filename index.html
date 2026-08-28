@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#5b7f45">
+  <meta name="description" content="Cerney Build invoice generator">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <title>Cerney Build — Invoice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="appbar">
+  <div>
+    <div class="app-title">Cerney Build</div>
+    <div class="app-subtitle">Invoice generator</div>
+  </div>
+  <button id="installBtn" class="icon-btn hidden" aria-label="Install app">＋</button>
+</header>
+
+<main class="shell">
+  <section class="card form-card">
+    <div class="section-head">
+      <h1>New invoice</h1>
+      <button id="historyBtn" class="link-btn">History</button>
+    </div>
+
+    <div class="grid">
+      <label>Date
+        <input id="date" type="date">
+      </label>
+      <label>Invoice type / suffix
+        <input id="type" type="text" placeholder="e.g. FINAL">
+      </label>
+      <label class="full">Client name
+        <input id="clientName" type="text" autocomplete="name" placeholder="Client name">
+      </label>
+      <label class="full">Address line 1
+        <input id="address1" type="text" autocomplete="street-address">
+      </label>
+      <label class="full">Address line 2
+        <input id="address2" type="text">
+      </label>
+      <label>Postcode
+        <input id="postcode" type="text" autocomplete="postal-code">
+      </label>
+    </div>
+
+    <div class="section-title">Work breakdown</div>
+    <div class="work-grid">
+      <label>Work item 1<input id="breakdown1" type="text"></label>
+      <label>Cost (£)<input id="cost1" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></label>
+      <label>Work item 2<input id="breakdown2" type="text"></label>
+      <label>Cost (£)<input id="cost2" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></label>
+      <label>Work item 3<input id="breakdown3" type="text"></label>
+      <label>Cost (£)<input id="cost3" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></label>
+    </div>
+
+    <div class="total-row">
+      <span>Total invoice</span>
+      <strong id="total">£0.00</strong>
+    </div>
+
+    <div class="actions">
+      <button id="previewBtn" class="secondary">Preview</button>
+      <button id="generateBtn" class="primary">Generate PDF</button>
+    </div>
+    <button id="clearBtn" class="danger-link">Clear form</button>
+    <div id="status" class="status" aria-live="polite"></div>
+  </section>
+
+  <section id="historyPanel" class="card hidden">
+    <div class="section-head">
+      <h2>Invoice history</h2>
+      <button id="closeHistoryBtn" class="link-btn">Close</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </section>
+
+  <section class="tip">
+    <strong>Tip:</strong> On iPhone or Android, add this app to your Home Screen for an app-like experience. It also works offline after the first visit.
+  </section>
+</main>
+
+<div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Invoice preview">
+  <div class="modal-card">
+    <div class="modal-head">
+      <strong>Invoice preview</strong>
+      <button id="closePreviewBtn" class="link-btn">Close</button>
+    </div>
+    <div class="preview-wrap">
+      <div id="invoicePreview" class="invoice"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Cerney Build Invoice Generator",
+  "short_name": "Cerney Invoice",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f4f1",
+  "theme_color": "#5b7f45",
+  "description": "Create Cerney Build invoices and save/share them as PDFs.",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
